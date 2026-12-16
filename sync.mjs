@@ -27,7 +27,7 @@ const FILES = ['CLAUDE.md', 'RTK.md', 'settings.json', 'mcp-hostinger.json', 'ke
   'statusline.sh', 'statusline.ps1'];
 const DIRS = ['agents', 'hooks', 'skills', 'commands', 'output-styles'];
 // Nunca se copian, estén donde estén.
-const SKIP_NAMES = new Set(['.git', 'node_modules', '.DS_Store', 'Thumbs.db', '__pycache__', '.env',
+const SKIP_NAMES = new Set(['.git', '.trash', 'node_modules', '.DS_Store', 'Thumbs.db', '__pycache__', '.env',
   '.credentials.json', 'credentials.json']);
 const SKIP_EXT = new Set(['.pem', '.key', '.p12', '.pfx', '.keystore', '.jks']);
 // Skills gestionadas por claude.ai (se sincronizan solas en cada máquina).
