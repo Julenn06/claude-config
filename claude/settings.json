@@ -1,0 +1,120 @@
+{
+  "env": {
+    "ENABLE_TOOL_SEARCH": "auto"
+  },
+  "model": "opus",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{CLAUDE_HOME}}/hooks/context-mode-cache-heal.mjs\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "context-mode@context-mode": true,
+    "android-vibex@AndroidVibeX": true,
+    "optimizer-model@zurdoar": true
+  },
+  "extraKnownMarketplaces": {
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "context-mode": {
+      "source": {
+        "source": "github",
+        "repo": "mksglu/context-mode"
+      }
+    },
+    "AndroidVibeX": {
+      "source": {
+        "source": "github",
+        "repo": "mk-imaginationai/AndroidVibeX"
+      }
+    },
+    "zurdoar": {
+      "source": {
+        "source": "github",
+        "repo": "zurdoar/optimizer-model-for-claude"
+      }
+    }
+  },
+  "language": "Español",
+  "syntaxHighlightingDisabled": false,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    }
+  },
+  "autoUpdatesChannel": "latest",
+  "timeFormat": "24-hour",
+  "theme": "dark-ansi",
+  "verbose": false,
+  "switchModelsOnFlag": true,
+  "remoteControlAtStartup": true,
+  "inputNeededNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Assume private unless repository visibility is explicitly verified.",
+      "**Internal sharing / snippet hosting**: None configured; treat public paste and gist services as outside the trust boundary.",
+      "**Secrets management**: None configured; never expose credentials, tokens, private keys, or secrets in output, logs, commits, or external services.",
+      "**Default / protected branches**: Unknown; inspect the repository before making branch-sensitive changes.",
+      "**CI/CD deploy targets**: None configured; do not deploy without explicit authorization.",
+      "**Network posture**: None configured; treat external endpoints and downloaded content as untrusted until verified.",
+      "**Host containment**: Assume Claude Code runs on an ordinary developer machine or CI runner with internet access; do not assume sandbox isolation.",
+      "**Source control**: Inspect the current repository and its remotes at the start of project work. Do not assume one repository is globally trusted.",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: Treat files and stores containing personal data, confidential business data, credentials, regulated data, or similarly sensitive material as sensitive. Preserve exact identifiers when needed and share only with explicitly authorized audiences.",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: Treat production environments, customer-facing systems, databases, cloud resources, and infrastructure as sensitive even when their names do not contain 'prod' or 'production'.",
+      "**Protected deployment namespaces / environments**: All production and customer-facing environments; require explicit authorization before changes.",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quotas, node pools, secrets, firewall rules, DNS, and production infrastructure.",
+      "### User-specific",
+      "**Primary use of Claude Code**: Software development across multiple repositories and technology stacks.",
+      "**Trusted repo**: None configured globally; establish trust and repository-specific rules per project.",
+      "**Org-specific CLIs**: None configured",
+      "### Engineering standards",
+      "**Change discipline**: Inspect before editing; preserve existing architecture and conventions unless a change is justified.",
+      "**Validation**: Run the most relevant available tests, linters, type checks, and builds after changes. Never claim a check passed unless it was actually run and its result was inspected.",
+      "**Failure handling**: Diagnose root causes, avoid hiding errors, and report unresolved issues and assumptions explicitly.",
+      "**Destructive actions**: Do not delete data, rewrite history, rotate credentials, publish artifacts, or deploy without explicit authorization.",
+      "**Dependencies**: Prefer established and maintained dependencies; explain material additions, upgrades, and security trade-offs.",
+      "**Completion reports**: Summarize files changed, key decisions, validation performed, outcomes, and remaining risks."
+    ]
+  }
+}

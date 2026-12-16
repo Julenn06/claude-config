@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@hostinger/mcp": "^6.8.1"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "gstack",
+    "repo": "https://github.com/garrytan/gstack.git",
+    "commit": "2db0b3adc84b95be08d08bda4f9799ca7fa8665e"
+  },
+  {
+    "name": "prompt-master",
+    "repo": "https://github.com/nidhinjs/prompt-master.git",
+    "commit": "769bf64d8e11f78fee2d183ad8891f9403f365e6"
+  }
+]
